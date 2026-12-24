@@ -1,0 +1,245 @@
+{
+ "generated": "2026-12-24",
+ "dataset": "Twitter US Airline Sentiment (Tweets.csv)",
+ "dataset_sha256": "ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e",
+ "records": 14481,
+ "dropped": {
+  "duplicate": 155,
+  "outside_windows": 4,
+  "empty": 0,
+  "bad_time": 0
+ },
+ "profile": {
+  "users": 7699,
+  "records": 14481,
+  "median": 1,
+  "p90": 4,
+  "p99": 9,
+  "max": 62,
+  "users_with_one_record": 4751,
+  "share_of_records_from_top_1_percent_of_users": 0.0778
+ },
+ "windows": [
+  "2015-02-17",
+  "2015-02-18",
+  "2015-02-19",
+  "2015-02-20",
+  "2015-02-21",
+  "2015-02-22",
+  "2015-02-23",
+  "2015-02-24"
+ ],
+ "records_per_window": [
+  1408,
+  1344,
+  1376,
+  1500,
+  1557,
+  3073,
+  3026,
+  1197
+ ],
+ "records_per_theme": {
+  "customer_service": 2885,
+  "late_flight": 1648,
+  "cancelled_flight": 829,
+  "lost_luggage": 719,
+  "damaged_luggage": 73,
+  "bad_flight": 575,
+  "booking": 523,
+  "flight_attendant": 475,
+  "long_lines": 177,
+  "other_complaint": 1175,
+  "not_a_complaint": 5402
+ },
+ "records_per_airline": {
+  "United": 3820,
+  "US Airways": 2913,
+  "American": 2604,
+  "Southwest": 2420,
+  "Delta": 2220,
+  "Virgin America": 504
+ },
+ "users_per_theme": {
+  "customer_service": 2111,
+  "late_flight": 1279,
+  "cancelled_flight": 696,
+  "lost_luggage": 511,
+  "damaged_luggage": 57,
+  "bad_flight": 504,
+  "booking": 470,
+  "flight_attendant": 403,
+  "long_lines": 170,
+  "other_complaint": 986,
+  "not_a_complaint": 4135
+ },
+ "records_per_user_histogram": [
+  {
+   "from": 1,
+   "to": 1,
+   "users": 4751,
+   "records": 4751
+  },
+  {
+   "from": 2,
+   "to": 2,
+   "users": 1518,
+   "records": 3036
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "users": 970,
+   "records": 3248
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "users": 361,
+   "records": 2113
+  },
+  {
+   "from": 9,
+   "to": 16,
+   "users": 80,
+   "records": 883
+  },
+  {
+   "from": 17,
+   "to": null,
+   "users": 19,
+   "records": 450
+  }
+ ],
+ "cells_per_user": {
+  "distribution": {
+   "1": 5465,
+   "2": 1424,
+   "3": 491,
+   "4": 196,
+   "5": 71,
+   "6": 21,
+   "7": 11,
+   "8": 9,
+   "9": 4,
+   "10": 1,
+   "11": 2,
+   "12": 3,
+   "18": 1
+  },
+  "max": 18,
+  "mean": 1.4705805948824522,
+  "share_of_user_cells_kept_at_cap": {
+   "1": 0.6800035329447094,
+   "2": 0.8773184949655538,
+   "3": 0.9488606253312135,
+   "4": 0.9770358593888006,
+   "6": 0.9924924924924925,
+   "8": 0.996996996996997,
+   "12": 0.9994700582935877,
+   "16": 0.9998233527645293
+  }
+ },
+ "complaint_user_days": {
+  "customer_service": [
+   207,
+   159,
+   152,
+   180,
+   258,
+   519,
+   468,
+   168
+  ],
+  "late_flight": [
+   118,
+   102,
+   138,
+   150,
+   138,
+   348,
+   215,
+   70
+  ],
+  "cancelled_flight": [
+   77,
+   28,
+   31,
+   39,
+   114,
+   229,
+   142,
+   36
+  ],
+  "lost_luggage": [
+   45,
+   48,
+   27,
+   41,
+   53,
+   126,
+   127,
+   44
+  ],
+  "damaged_luggage": [
+   8,
+   5,
+   5,
+   5,
+   6,
+   12,
+   11,
+   5
+  ],
+  "bad_flight": [
+   49,
+   51,
+   57,
+   56,
+   56,
+   106,
+   80,
+   49
+  ],
+  "booking": [
+   41,
+   50,
+   51,
+   45,
+   46,
+   90,
+   102,
+   45
+  ],
+  "flight_attendant": [
+   39,
+   38,
+   34,
+   45,
+   44,
+   100,
+   65,
+   38
+  ],
+  "long_lines": [
+   10,
+   16,
+   15,
+   12,
+   27,
+   52,
+   23,
+   15
+  ],
+  "other_complaint": [
+   81,
+   89,
+   101,
+   103,
+   102,
+   196,
+   236,
+   78
+  ]
+ }
+}

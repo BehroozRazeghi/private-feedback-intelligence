@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+*.whl
+*.tar.gz
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Feedback data never belongs in the repository: raw files, labelled files, anything under data/
+data/
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.sqlite3
+*.db
+
+# Budget ledgers and releases made from your own data stay with the data
+ledger*.json
+*.ledger.json
+release*.json
+report*.html
+
+# Benchmark runs: per-record predictions and logs stay on your machine
+runs/
+logs/
+*.jsonl
+*.log
+*.zip
+
+# Trained classifiers can memorise the text they were trained on
+models/
+*.joblib
+*.pkl
+*.gguf
+*.safetensors
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+
+# Releases and reports made with the suggested file names
+*.release.json

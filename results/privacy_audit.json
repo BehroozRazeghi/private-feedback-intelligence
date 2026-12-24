@@ -1,0 +1,98 @@
+{
+ "generated": "2026-12-24",
+ "dataset": "Twitter US Airline Sentiment (Tweets.csv)",
+ "dataset_sha256": "ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e",
+ "runs_per_dataset": 100000,
+ "confidence": 0.95,
+ "target_user": {
+  "records": 27,
+  "distinct_cells": 18
+ },
+ "neighbouring_datasets": "all feedback, with and without the user who touches the most cells",
+ "mechanisms": [
+  {
+   "name": "product, discrete laplace",
+   "claimed_epsilon": 0.5,
+   "delta": 0.0,
+   "shift_caused_by_the_user": 4,
+   "note": "cap 4; the attacker counts in how many of the cells the output exceeds the count without the user (the likelihood-ratio test)",
+   "epsilon_lower_bound": 0.4475436001308664,
+   "threshold": -2.0,
+   "true_positive_rate": 0.95196,
+   "false_positive_rate": 0.91988,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": true
+  },
+  {
+   "name": "product, discrete laplace",
+   "claimed_epsilon": 1.0,
+   "delta": 0.0,
+   "shift_caused_by_the_user": 4,
+   "note": "cap 4; the attacker counts in how many of the cells the output exceeds the count without the user (the likelihood-ratio test)",
+   "epsilon_lower_bound": 0.9311482111277002,
+   "threshold": -2.0,
+   "true_positive_rate": 0.96298,
+   "false_positive_rate": 0.89966,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": true
+  },
+  {
+   "name": "product, discrete laplace",
+   "claimed_epsilon": 2.0,
+   "delta": 0.0,
+   "shift_caused_by_the_user": 4,
+   "note": "cap 4; the attacker counts in how many of the cells the output exceeds the count without the user (the likelihood-ratio test)",
+   "epsilon_lower_bound": 1.9792304720049239,
+   "threshold": -2.0,
+   "true_positive_rate": 0.98073,
+   "false_positive_rate": 0.84933,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": true
+  },
+  {
+   "name": "product, discrete gaussian",
+   "claimed_epsilon": 1.0,
+   "delta": 1e-06,
+   "shift_caused_by_the_user": 4,
+   "note": "cap 4; the attacker sums the cells (the likelihood-ratio test for Gaussian noise)",
+   "epsilon_lower_bound": 0.3304597685641445,
+   "threshold": 774.0,
+   "true_positive_rate": 0.032850000000000046,
+   "false_positive_rate": 0.02073,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": true
+  },
+  {
+   "name": "no cap, noise for one cell",
+   "claimed_epsilon": 1.0,
+   "delta": 0.0,
+   "shift_caused_by_the_user": 18,
+   "note": "distinct users per cell, each user unlimited",
+   "epsilon_lower_bound": 6.792777548410139,
+   "threshold": 4388.0,
+   "true_positive_rate": 0.99997,
+   "false_positive_rate": 0.87523,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": false
+  },
+  {
+   "name": "record counts, noise for one record",
+   "claimed_epsilon": 1.0,
+   "delta": 0.0,
+   "shift_caused_by_the_user": 27,
+   "note": "records per cell, each user unlimited",
+   "epsilon_lower_bound": 8.994930586637071,
+   "threshold": 5721.0,
+   "true_positive_rate": 1.0,
+   "false_positive_rate": 0.39626,
+   "runs_per_dataset": 100000,
+   "confidence": 0.95,
+   "holds": false
+  }
+ ]
+}

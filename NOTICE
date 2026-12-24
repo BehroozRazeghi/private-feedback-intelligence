@@ -1,0 +1,9 @@
+Private Feedback Intelligence
+Copyright 2026 Behrooz Razeghi
+
+The integer noise samplers follow the algorithms in C. Canonne, G. Kamath and T. Steinke, "The Discrete Gaussian
+for Differential Privacy" (NeurIPS 2020). The implementation here is written from the paper.
+
+The evaluation uses the Twitter US Airline Sentiment dataset (Crowdflower "Data for Everyone", distributed on
+Kaggle under CC BY-NC-SA 4.0). The dataset is not redistributed here: the benchmark scripts read a local copy, and
+the committed result files contain aggregate numbers only, no tweet text and no user names.

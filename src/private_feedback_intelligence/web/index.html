@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private feedback intelligence</title>
+<style>
+:root{--ink:#16202b;--ink2:#566273;--rule:#d5dbe3;--inside:#edf0f4;--outside:#fff;--blue:#257de0;--blue2:#cfe2f8;--orange:#f47230;--orange2:#fde6da;--aqua:#00a383;--gray:#9aa3af}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--outside)}
+h1{font-size:19px;margin:0;font-weight:650;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 10px;font-weight:650}
+h3{font-size:14px;margin:0 0 6px;font-weight:650}
+p{margin:0 0 10px}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;align-items:baseline;gap:16px;padding:14px 24px;border-bottom:1px solid var(--rule)}
+header span{color:var(--ink2);font-size:14px}
+main{display:grid;grid-template-columns:minmax(330px,400px) 1fr;min-height:calc(100vh - 54px)}
+.inside{background:var(--inside);padding:20px 22px 40px;border-right:3px solid var(--ink);position:relative}
+.outside{padding:20px 28px 60px;min-width:0}
+.side-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.side-title b{font-size:17px}
+.boundary{position:absolute;top:22px;right:-3px;transform:translateX(50%) rotate(90deg);transform-origin:center;white-space:nowrap;background:var(--ink);color:#fff;font-size:12px;padding:2px 10px;border-radius:3px;top:220px}
+section{margin-bottom:22px}
+label{display:block;font-size:13px;color:var(--ink2);margin:8px 0 3px}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:7px 8px;border:1px solid #b9c2ce;border-radius:5px;font:inherit;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,tr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;padding:8px 14px;border-radius:5px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600;width:100%;padding:10px 14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.link{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline}
+.notprivate{background:#fff;border:1px solid var(--orange);border-left:6px solid var(--orange);border-radius:5px;padding:10px 12px}
+.notprivate h3{color:#a8430f}
+.flag{display:inline-block;background:var(--orange2);color:#8a3608;font-size:12px;padding:1px 7px;border-radius:10px;margin-left:6px;font-weight:600}
+.flag.ok{background:#d6f3ec;color:#00664f}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13.5px}
+.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+.hist{display:flex;align-items:flex-end;gap:5px;height:56px;margin:8px 0 2px}
+.hist div{flex:1;background:var(--orange);border-radius:3px 3px 0 0;min-height:2px}
+.histlab{display:flex;gap:5px;font-size:12px;color:var(--ink2)}
+.histlab span{flex:1;text-align:center}
+.plan{background:#fff;border:1px solid var(--rule);border-radius:5px;padding:9px 11px;font-size:13.5px;margin:12px 0}
+.meter{height:10px;background:#fff;border:1px solid #b9c2ce;border-radius:6px;overflow:hidden;margin:5px 0 3px}
+.meter div{height:100%;background:var(--aqua)}
+.meter div.next{background:repeating-linear-gradient(135deg,var(--blue),var(--blue) 3px,#7fb3ee 3px,#7fb3ee 6px);float:left}
+.meter div.spent{float:left;background:var(--ink2)}
+.msg{padding:9px 12px;border-radius:5px;margin:10px 0;font-size:14px}
+.msg.err{background:#fdeceb;border:1px solid #d9382e;color:#8f1d15}
+.msg.ok{background:#e4f6f1;border:1px solid var(--aqua);color:#00523f}
+.statement{border:1px solid var(--rule);border-radius:6px;padding:12px 14px;margin-bottom:18px;display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.statement div:first-child{max-width:70ch}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;color:var(--ink2);font-weight:500;text-align:left;padding:4px 8px;border-bottom:1px solid var(--rule)}
+td{padding:7px 8px;border-bottom:1px solid #e8ecf1;vertical-align:middle}
+td.r,th.r{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f4f7fb}
+tbody tr.sel{background:#e9f2fd}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+@media(max-width:820px){main{grid-template-columns:1fr}.inside{border-right:0;border-bottom:3px solid var(--ink)}.boundary{display:none}}
+.empty{max-width:62ch;margin:60px auto;color:var(--ink2)}
+.empty h2{color:var(--ink);font-size:20px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:5px 8px;border-radius:4px;display:none;z-index:9;max-width:280px}
+svg text{font:12px system-ui,sans-serif;fill:var(--ink2)}
+.rise{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px solid #e8ecf1}
+.rise b{min-width:11ch}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>Private feedback intelligence</h1><span>Theme analytics with user-level differential privacy</span><span id="ver" style="margin-left:auto"></span></header>
+<main>
+<div class="inside">
+  <div class="boundary">privacy boundary: only what is right of this line may be shared</div>
+  <div class="side-title"><b>Curator side</b><span class="flag">raw data, not private</span></div>
+
+  <section>
+    <h2>Feedback data</h2>
+    <input type="file" id="file" accept=".csv,text/csv" aria-label="Feedback CSV file">
+    <div id="mapping" class="hidden">
+      <div class="row"><div><label for="c_user">User column</label><select id="c_user"></select></div><div><label for="c_time">Time column</label><select id="c_time"></select></div></div>
+      <div class="row"><div><label for="c_text">Text column</label><select id="c_text"></select></div><div><label for="c_seg">Segment column (optional)</label><select id="c_seg"></select></div></div>
+      <div class="row"><div><label for="c_label">Theme label column (optional)</label><select id="c_label"></select></div><div><label for="c_id">Row id column (optional)</label><select id="c_id"></select></div></div>
+      <label for="dname">Name of this user population (its budget ledger is kept under this name)</label><input type="text" id="dname">
+      <p style="margin-top:10px"><button id="upload">Load this file</button></p>
+    </div>
+    <p class="small muted" style="margin-top:8px">The file stays in this server's memory and is not written to disk. No file at hand? <button class="link" id="demo">Load synthetic demo data</button></p>
+    <div id="datamsg"></div>
+  </section>
+
+  <section id="profile" class="hidden"></section>
+
+  <section id="settings" class="hidden">
+    <h2>Release settings</h2>
+    <div class="row"><div><label for="taxonomy">Theme list</label><select id="taxonomy"></select></div><div><label for="classifier">Classifier</label><select id="classifier"></select></div></div>
+    <div class="row"><div><label for="start">First day</label><input type="date" id="start"></div><div><label for="end">Last day</label><input type="date" id="end"></div></div>
+    <p class="small muted" style="margin:4px 0 0">Set the range from the calendar, not from the data: the list of windows is public.</p>
+    <div class="row"><div><label for="window">Window</label><select id="window"><option>day</option><option selected>week</option><option>month</option></select></div>
+      <div><label for="mech">Noise</label><select id="mech"><option value="laplace">discrete Laplace</option><option value="gaussian">discrete Gaussian (delta 1e-6)</option></select></div></div>
+    <div class="row"><div><label for="eps">Epsilon for this release</label><input type="number" id="eps" value="1" min="0.01" max="20" step="0.05"></div>
+      <div><label for="cap">Cells one user may count in</label><input type="number" id="cap" value="3" min="1" max="50" step="1"></div></div>
+    <label for="segs">Segments to split by (optional, comma-separated)</label><input type="text" id="segs" placeholder="free, team, enterprise">
+    <label style="margin-top:10px;color:var(--ink)"><input type="checkbox" id="excl" checked> Leave the catch-all theme out of the ranking</label>
+    <div class="plan" id="plan" aria-live="polite"></div>
+    <div id="budget"></div>
+    <button class="primary" id="go">Release</button>
+    <div id="relmsg" aria-live="polite"></div>
+  </section>
+
+  <section id="diag" class="hidden"></section>
+</div>
+
+<div class="outside" id="outside">
+  <div class="empty" id="empty">
+    <h2>Nothing has been released yet</h2>
+    <p>Load a feedback file on the left, choose the settings, and release. A release is a table of noisy counts: how many distinct users raised each theme in each window. Each user is limited to a few cells, and noise calibrated to that limit is added, so the table changes very little whether or not any one person's feedback is in the file.</p>
+    <p>Everything that appears on this side is computed from the released table and can be shared. Everything on the left describes the raw data and stays with the curator.</p>
+  </div>
+  <div id="result" class="hidden"></div>
+</div>
+</main>
+<div id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+let cfg = null, ds = null, last = null, selected = null;
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === 'string' ? body.detail : (body.detail && body.detail[0] && body.detail[0].msg) || ('Request failed (' + r.status + ')'));
+  return body;
+}
+const post = (path, obj) => api(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(obj)});
+function message(el, text, kind) { el.innerHTML = text ? '<div class="msg ' + kind + '">' + esc(text) + '</div>' : ''; }
+function tip(ev, html) { const t = $('tip'); if (!html) { t.style.display = 'none'; return; } t.innerHTML = html; t.style.display = 'block';
+  t.style.left = Math.min(ev.clientX + 12, window.innerWidth - 290) + 'px'; t.style.top = (ev.clientY + 14) + 'px'; }
+
+async function init() {
+  cfg = await api('/api/config');
+  $('ver').textContent = 'v' + cfg.version;
+  $('taxonomy').innerHTML = Object.keys(cfg.taxonomies).map(t => '<option>' + t + '</option>').join('');
+  const names = {keyword: 'keyword rules', labels: 'labels in the file', model: 'trained model', llm: 'language model'};
+  $('classifier').innerHTML = cfg.classifiers.map(c => '<option value="' + c + '">' + names[c] + '</option>').join('');
+}
+
+$('file').addEventListener('change', async () => {
+  const f = $('file').files[0]; if (!f) return;
+  const head = (await f.slice(0, 65536).text()).split(/\r?\n/)[0].replace(/^\uFEFF/, '');
+  const cols = head.split(',').map(c => c.trim().replace(/^"|"$/g, ''));
+  const guess = (words, fallback) => cols.find(c => words.some(w => c.toLowerCase().includes(w))) || fallback;
+  const fill = (id, value, optional) => { $(id).innerHTML = (optional ? '<option value="">none</option>' : '') + cols.map(c => '<option' + (c === value ? ' selected' : '') + '>' + esc(c) + '</option>').join(''); };
+  fill('c_user', guess(['user', 'customer', 'author', 'name', 'email'], cols[0]));
+  fill('c_time', guess(['time', 'date', 'created'], cols[0]));
+  fill('c_text', guess(['text', 'comment', 'feedback', 'message', 'body'], cols[0]));
+  fill('c_seg', guess(['segment', 'plan', 'tier', 'region'], ''), true);
+  fill('c_label', guess(['theme', 'label', 'category'], ''), true);
+  fill('c_id', guess(['_id', 'id'], ''), true);
+  $('dname').value = f.name.replace(/\.[^.]+$/, '');
+  $('mapping').classList.remove('hidden');
+});
+
+$('upload').addEventListener('click', async () => {
+  const fd = new FormData();
+  fd.append('file', $('file').files[0]); fd.append('name', $('dname').value);
+  [['user_col', 'c_user'], ['time_col', 'c_time'], ['text_col', 'c_text'], ['segment_col', 'c_seg'], ['label_col', 'c_label'], ['id_col', 'c_id']].forEach(([k, id]) => fd.append(k, $(id).value));
+  try { loaded(await api('/api/datasets', {method: 'POST', body: fd})); } catch (e) { message($('datamsg'), e.message, 'err'); }
+});
+$('demo').addEventListener('click', async () => { try { loaded(await api('/api/datasets/demo', {method: 'POST'})); } catch (e) { message($('datamsg'), e.message, 'err'); } });
+
+function loaded(d) {
+  ds = d; last = null; selected = null;
+  const p = d.curator_only;
+  message($('datamsg'), '', '');
+  const top = Math.max(...Object.values(p.records_per_user), 1);
+  const dropped = Object.entries(p.rows_dropped).filter(([, v]) => v).map(([k, v]) => fmt(v) + ' ' + k.replace('_', ' ')).join(', ') || 'none';
+  $('profile').innerHTML = '<div class="notprivate"><h3>Raw data profile' + (d.synthetic ? ' <span class="flag ok">synthetic demo data</span>' : '') + '</h3>' +
+    '<p class="small">Computed from the raw file. Do not share: these numbers are not protected.</p>' +
+    '<div class="kv"><span>Records</span><span>' + fmt(p.records) + '</span><span>Users</span><span>' + fmt(p.users) + '</span><span>Dates</span><span>' + p.first + ' to ' + p.last + '</span>' +
+    '<span>Most records from one user</span><span>' + fmt(p.max_records_from_one_user) + '</span><span>Records from the top 1% of users</span><span>' + (100 * p.share_of_records_from_top_1_percent_of_users).toFixed(1) + '%</span>' +
+    '<span>Rows dropped</span><span>' + esc(dropped) + '</span></div>' +
+    '<div class="small muted" style="margin-top:8px">Users by number of records</div><div class="hist">' + Object.values(p.records_per_user).map(v => '<div style="height:' + (100 * v / top) + '%" title="' + fmt(v) + ' users"></div>').join('') + '</div>' +
+    '<div class="histlab">' + Object.keys(p.records_per_user).map(k => '<span>' + k + '</span>').join('') + '</div></div>';
+  $('profile').classList.remove('hidden'); $('settings').classList.remove('hidden'); $('diag').classList.add('hidden');
+  $('start').value = p.first; $('end').value = p.last;
+  const span = (new Date(p.last) - new Date(p.first)) / 864e5;
+  $('window').value = span <= 21 ? 'day' : span <= 200 ? 'week' : 'month';
+  $('segs').value = ''; $('segs').placeholder = Object.keys(p.segments).slice(0, 4).join(', ') || 'no segment column';
+  $('segs').disabled = !Object.keys(p.segments).length;
+  [...$('classifier').options].forEach(o => { if (o.value === 'labels') o.disabled = !p.has_labels; });
+  if (d.synthetic) $('taxonomy').value = 'product';
+  $('result').classList.add('hidden'); $('empty').classList.remove('hidden');
+  message($('relmsg'), '', '');
+  showBudget(d.budget); plan();
+}
+
+function windowCount() {
+  const a = new Date($('start').value), b = new Date($('end').value), g = $('window').value;
+  if (isNaN(a) || isNaN(b) || b < a) return 1;
+  const days = Math.round((b - a) / 864e5) + 1;
+  return g === 'day' ? days : g === 'week' ? Math.ceil((days + ((a.getUTCDay() + 6) % 7)) / 7) : (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth() + 1;
+}
+const segList = () => $('segs').value.split(',').map(s => s.trim()).filter(Boolean);
+
+let planTimer = null;
+function plan() { clearTimeout(planTimer); planTimer = setTimeout(async () => {
+  const eps = parseFloat($('eps').value), cap = parseInt($('cap').value);
+  if (!(eps > 0) || !(cap >= 1)) { $('plan').textContent = 'Enter an epsilon above zero and a cap of at least 1.'; return; }
+  try {
+    const n = windowCount(), s = Math.max(segList().length, 1);
+    const p = await post('/api/plan', {epsilon: eps, cap: cap, mechanism: $('mech').value, windows: Math.min(n, 400), segments: s});
+    $('plan').innerHTML = 'With these settings, 95% of released cells land within <b class="num">±' + p.interval_95 + '</b> users of the capped count, and a theme total over ' + n + ' window' + (n > 1 ? 's' : '') +
+      (s > 1 ? ' and ' + s + ' segments' : '') + ' within about <b class="num">±' + p.total_interval_95 + '</b>. This preview reads no data and costs nothing.';
+  } catch (e) { $('plan').textContent = e.message; }
+  if (ds) showBudget(ds.budget);
+}, 150); }
+['eps', 'cap', 'mech', 'start', 'end', 'window', 'segs'].forEach(id => $(id).addEventListener('input', plan));
+
+function showBudget(b) {
+  ds.budget = b;
+  const eps = parseFloat($('eps').value) || 0, total = b.epsilon_total, over = eps > b.remaining + 1e-9;
+  $('budget').innerHTML = '<div class="small">Privacy budget for <b>' + esc(b.dataset) + '</b>: <span class="num">' + b.spent.toFixed(2) + '</span> of <span class="num">' + total.toFixed(2) + '</span> spent, <span class="num">' + b.remaining.toFixed(2) + '</span> left</div>' +
+    '<div class="meter" role="img" aria-label="budget spent"><div class="spent" style="width:' + (100 * b.spent / total) + '%"></div><div class="next" style="width:' + (100 * Math.min(eps, Math.max(b.remaining, 0)) / total) + '%"></div></div>' +
+    '<div class="small muted" style="margin-bottom:10px">Dark: spent. Striped: this release.' + (over ? ' <b style="color:#8f1d15">This release would exceed the budget and will be refused.</b>' : '') + '</div>';
+  $('go').textContent = 'Release (spends epsilon ' + eps + ')';
+}
+
+$('go').addEventListener('click', async () => {
+  $('go').disabled = true; message($('relmsg'), '', '');
+  try {
+    const tax = $('taxonomy').value;
+    const r = await post('/api/datasets/' + ds.id + '/releases', {taxonomy: tax, classifier: $('classifier').value, start: $('start').value, end: $('end').value, window: $('window').value,
+      epsilon: parseFloat($('eps').value), cap: parseInt($('cap').value), mechanism: $('mech').value, segments: segList(), exclude: $('excl').checked ? [cfg.default_theme[tax]] : [], note: 'web'});
+    last = r; selected = r.view.themes.length ? r.view.themes[0].id : null;
+    showBudget(r.budget); render();
+    message($('relmsg'), 'Released. ' + r.budget.remaining.toFixed(2) + ' of the budget is left.', 'ok');
+  } catch (e) { message($('relmsg'), e.message, 'err'); try { showBudget(await api('/api/datasets/' + ds.id + '/budget')); } catch (_) {} }
+  $('go').disabled = false;
+});
+
+function spark(series) {
+  const hi = Math.max(...series, 1), step = 110 / Math.max(series.length - 1, 1);
+  return '<svg width="112" height="26" viewBox="0 0 112 26" aria-hidden="true"><polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="' +
+    series.map((v, i) => (1 + i * step).toFixed(1) + ',' + (24 - 22 * Math.max(v, 0) / hi).toFixed(1)).join(' ') + '"/></svg>';
+}
+
+function trend(theme, v) {
+  const W = 560, H = 250, L = 44, R = 26, T = 14, B = 34, s = theme.series, half = v.cell_interval_95;
+  const hi = Math.max(...s.map(x => x + half), 1), lo = Math.min(0, ...s.map(x => x - half));
+  const x = i => L + (W - L - R) * (s.length === 1 ? .5 : i / (s.length - 1)), y = val => T + (H - T - B) * (1 - (val - lo) / (hi - lo));
+  const ticks = []; const stepv = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))); const st = [1, 2, 5, 10].map(m => m * stepv).find(m => (hi - lo) / m <= 5);
+  for (let t = Math.ceil(lo / st) * st; t <= hi; t += st) ticks.push(t);
+  const rises = new Set(v.rises.filter(r => r.theme === theme.id).map(r => r.window));
+  const every = Math.ceil(s.length / 8);
+  let g = ticks.map(t => '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="' + (t === 0 ? '#9aa3af' : '#e8ecf1') + '"/><text x="' + (L - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + fmt(t) + '</text>').join('');
+  g += '<polygon fill="#cfe2f8" opacity=".75" points="' + s.map((val, i) => x(i) + ',' + y(val + half)).join(' ') + ' ' + s.map((val, i) => x(s.length - 1 - i) + ',' + y(s[s.length - 1 - i] - half)).join(' ') + '"/>';
+  g += '<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="' + s.map((val, i) => x(i) + ',' + y(val)).join(' ') + '"/>';
+  g += s.map((val, i) => '<circle cx="' + x(i) + '" cy="' + y(val) + '" r="' + (rises.has(v.windows[i]) ? 6 : 4) + '" fill="' + (rises.has(v.windows[i]) ? '#f47230' : '#257de0') + '" stroke="#fff" stroke-width="2" data-tip="' +
+    esc('<b>' + v.windows[i] + '</b><br>' + fmt(val) + ' users, 95% within ' + fmt(val - half) + ' to ' + fmt(val + half) + (rises.has(v.windows[i]) ? '<br>marked as a rise' : '')) + '"/>').join('');
+  g += s.map((val, i) => i % every ? '' : '<text x="' + x(i) + '" y="' + (H - 12) + '" text-anchor="middle">' + v.windows[i].slice(5) + '</text>').join('');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Released counts over time for ' + esc(theme.name) + '">' + g + '</svg>';
+}
+
+function render() {
+  const v = last.view, n = last.release.noise, top = Math.max(...v.themes.map(t => t.total + v.total_interval_95), 1);
+  const bar = t => { const a = 100 * Math.max(t.total, 0) / top, lo = 100 * Math.max(t.total - v.total_interval_95, 0) / top, hi = 100 * (t.total + v.total_interval_95) / top;
+    return '<svg width="100%" height="18" preserveAspectRatio="none" viewBox="0 0 100 18" data-tip="' + esc('<b>' + esc(t.name) + '</b><br>' + fmt(Math.max(t.total, 0)) + ' users; 95% range ' + fmt(Math.max(t.total - v.total_interval_95, 0)) + ' to ' + fmt(t.total + v.total_interval_95)) +
+      '"><rect x="0" y="3" width="' + a + '" height="12" rx="1" fill="#257de0"/><rect x="' + lo + '" y="8" width="' + Math.max(hi - lo, .3) + '" height="2" fill="#16202b"/>' +
+      '<rect x="' + lo + '" y="5" width=".35" height="8" fill="#16202b"/><rect x="' + (hi - .35) + '" y="5" width=".35" height="8" fill="#16202b"/></svg>'; };
+  let h = '<div class="statement"><div><b>Released table</b> <span class="flag ok">safe to share</span><br><span class="small">' + esc(v.privacy) + '. ' + last.release.cells.length + ' cells: ' +
+    last.release.themes.length + ' themes × ' + v.windows.length + ' windows' + (last.release.segments.length > 1 ? ' × ' + last.release.segments.length + ' segments' : '') + '.</span></div>' +
+    '<div><a href="/api/releases/' + last.id + '" target="_blank" rel="noopener">JSON</a> &nbsp; <a href="/api/releases/' + last.id + '/report.html" target="_blank" rel="noopener">Report page</a></div></div>';
+  h += '<h2>Themes by number of users</h2><table><thead><tr><th>Theme</th><th class="r">Users</th><th class="r">95% range</th><th class="r">Share</th><th style="width:34%">Total with its 95% range</th><th>Over time</th></tr></thead><tbody>' +
+    v.themes.map(t => '<tr tabindex="0" data-theme="' + t.id + '" class="' + (t.id === selected ? 'sel' : '') + '"><td>' + esc(t.name) + '</td><td class="r num">' + fmt(Math.max(t.total, 0)) + '</td><td class="r num muted">±' + v.total_interval_95 +
+      '</td><td class="r num">' + (100 * t.share).toFixed(1) + '%</td><td>' + bar(t) + '</td><td>' + spark(t.series) + '</td></tr>').join('') + '</tbody></table>' +
+    '<p class="small muted" style="margin-top:8px">Users are counted once per theme and window, after the cap of ' + n.cap + ' cells per user. A total smaller than its ± range cannot be told apart from zero.</p>';
+  const cur = v.themes.find(t => t.id === selected);
+  h += '<div class="grid2"><div><h2>' + (cur ? esc(cur.name) + ' over time' : 'Over time') + '</h2>' + (cur ? trend(cur, v) : '') +
+    '<p class="small muted">Line: released count per window. Band: where 95% of releases would fall around it (±' + v.cell_interval_95 + '). Select a row above to change the theme.</p></div>';
+  h += '<div><h2>Rises</h2>' + (v.rises.length ? v.rises.map(r => '<div class="rise"><b class="num">' + esc(r.window) + '</b><span>' + esc(r.name) + ': <span class="num">' + fmt(r.count) + '</span> users against a usual <span class="num">' + fmt(Math.round(r.usual)) + '</span></span></div>').join('') :
+    '<p class="muted">No theme rose clearly above its usual level. A rise must exceed the usual level by more than three standard deviations of counting and privacy noise.</p>');
+  if (Object.keys(v.segments).length) h += '<h2 style="margin-top:22px">Top themes by segment</h2><table><thead><tr><th>Segment</th><th>Largest themes (users, each ±' + v.segment_interval_95 + ')</th></tr></thead><tbody>' +
+    Object.entries(v.segments).map(([s, ts]) => '<tr style="cursor:default"><td>' + esc(s) + '</td><td>' + ts.slice(0, 3).map(t => esc(t.name) + ' <span class="num muted">' + fmt(Math.max(t.total, 0)) + '</span>').join(', ') + '</td></tr>').join('') + '</tbody></table>';
+  h += '</div></div>';
+  $('result').innerHTML = h; $('result').classList.remove('hidden'); $('empty').classList.add('hidden');
+  const d = last.curator_only;
+  $('diag').innerHTML = '<div class="notprivate"><h3>Diagnostics of this release</h3><p class="small">Exact figures from the raw data. Do not share.</p><div class="kv">' +
+    '<span>User-cells kept by the cap</span><span>' + (100 * d.share_of_user_cells_kept).toFixed(1) + '%</span><span>Users limited by the cap</span><span>' + fmt(d.users_limited_by_cap) + ' of ' + fmt(d.users) + '</span>' +
+    '<span>Records outside the windows</span><span>' + fmt(d.records_outside_the_windows) + '</span></div>' +
+    '<p class="small muted" style="margin:8px 0 0">' + (d.share_of_user_cells_kept < .9 ? 'The cap discards more than a tenth of the signal. A higher cap keeps more but needs more noise.' : 'The cap keeps most of the signal.') + '</p></div>';
+  $('diag').classList.remove('hidden');
+  document.querySelectorAll('#result tbody tr[data-theme]').forEach(tr => { const pick = () => { selected = tr.dataset.theme; render(); };
+    tr.addEventListener('click', pick); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } }); });
+  document.querySelectorAll('#result [data-tip]').forEach(el => { el.addEventListener('mousemove', e => tip(e, el.dataset.tip)); el.addEventListener('mouseleave', e => tip(e, '')); });
+}
+init().catch(e => message($('datamsg'), e.message, 'err'));
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "shop",
+  "default": "other",
+  "themes": [
+    {"id": "delivery", "name": "Delivery", "description": "Late, lost or damaged parcels, couriers, tracking", "keywords": ["late", "courier", "parcel", "tracking", "delivery", "arrived"]},
+    {"id": "returns", "name": "Returns and refunds", "description": "Sending items back and getting money back", "keywords": ["return", "refund", "money back", "exchange"]},
+    {"id": "product_quality", "name": "Product quality", "description": "Faulty, broken or misdescribed items", "keywords": ["broken", "faulty", "quality", "not as described", "stopped working"]},
+    {"id": "checkout", "name": "Checkout and payment", "description": "Paying, discount codes, the basket", "keywords": ["checkout", "payment", "card declined", "discount code", "basket"]},
+    {"id": "other", "name": "Other", "description": "Anything else"}
+  ]
+}

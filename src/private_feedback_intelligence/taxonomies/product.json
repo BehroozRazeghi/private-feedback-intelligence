@@ -1,0 +1,15 @@
+{
+ "name": "product",
+ "description": "General themes for feedback about a software product or service.",
+ "default": "other",
+ "themes": [
+  {"id": "performance", "name": "Performance", "description": "Slow, laggy, long loading times, timeouts.", "keywords": ["slow", "lag", "laggy", "latency", "loading", "takes forever", "timeout", "freezes", "delay"]},
+  {"id": "reliability", "name": "Reliability", "description": "Crashes, errors, data loss, outages, bugs.", "keywords": ["crash", "crashes", "crashed", "error", "bug", "broken", "outage", "down", "lost my", "fails", "failure"]},
+  {"id": "usability", "name": "Usability", "description": "Confusing interface, hard to find things, too many steps.", "keywords": ["confusing", "hard to find", "interface", "navigation", "unintuitive", "complicated", "cannot find", "too many clicks", "layout"]},
+  {"id": "billing", "name": "Pricing and billing", "description": "Price, charges, invoices, refunds, subscriptions.", "keywords": ["price", "pricing", "expensive", "charged", "charge", "invoice", "refund", "subscription", "billing", "payment"]},
+  {"id": "support", "name": "Support", "description": "Experience with customer support.", "keywords": ["support", "ticket", "no reply", "no response", "customer service", "help desk", "waiting for an answer"]},
+  {"id": "feature_request", "name": "Feature requests", "description": "Requests for something the product does not do yet.", "keywords": ["please add", "would be great", "feature request", "wish", "missing", "need the ability", "integration with", "export to", "it would help"]},
+  {"id": "privacy_security", "name": "Privacy and security", "description": "Concerns about data, consent, tracking, sign-in and account security.", "keywords": ["privacy", "consent", "tracking", "my data", "security", "password", "two-factor", "2fa", "login", "sign in", "hacked"]},
+  {"id": "other", "name": "Other", "description": "Anything else.", "keywords": []}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "name": "airline",
+ "description": "Complaint themes for airline customer feedback. The theme list follows the public annotation scheme of the Twitter US Airline Sentiment dataset.",
+ "default": "not_a_complaint",
+ "themes": [
+  {"id": "customer_service", "name": "Customer service", "description": "Unhelpful, rude or unreachable staff, long hold times, no reply, poor handling of a problem.",
+   "keywords": ["customer service", "on hold", "hold for", "rude", "no response", "no reply", "call back", "hung up", "representative", "agent", "unhelpful", "phone", "wait time", "waiting on hold", "no one answers", "worst service"]},
+  {"id": "late_flight", "name": "Late flight", "description": "Delays: late departure or arrival, waiting on the tarmac, missed connections because of a delay.",
+   "keywords": ["delay", "delayed", "delays", "late", "tarmac", "waiting on the plane", "sitting on the plane", "missed connection", "missed my connection", "hours late", "still waiting"]},
+  {"id": "cancelled_flight", "name": "Cancelled flight", "description": "A flight was cancelled; rebooking after a cancellation.",
+   "keywords": ["cancelled", "canceled", "cancellation", "cancel", "cancelled flight", "rebook", "rebooked", "rebooking"]},
+  {"id": "lost_luggage", "name": "Lost luggage", "description": "Bags that did not arrive or cannot be found.",
+   "keywords": ["lost luggage", "lost bag", "lost my bag", "lost my luggage", "baggage", "luggage", "bag", "bags", "suitcase", "baggage claim", "where is my bag"]},
+  {"id": "damaged_luggage", "name": "Damaged luggage", "description": "Bags or their contents arrived broken or damaged.",
+   "keywords": ["damaged", "broken", "broke my", "destroyed", "ripped", "cracked", "smashed"]},
+  {"id": "bad_flight", "name": "Bad flight", "description": "The experience on board: seats, wifi, entertainment, food, cleanliness, comfort.",
+   "keywords": ["seat", "seats", "wifi", "wi-fi", "entertainment", "tv", "food", "meal", "dirty", "legroom", "uncomfortable", "turbulence", "broken seat", "no power", "outlet"]},
+  {"id": "booking", "name": "Booking problems", "description": "Problems buying or changing a ticket: website or app errors, fees, check-in, seat selection, upgrades.",
+   "keywords": ["booking", "book a", "reservation", "website", "app", "check in", "check-in", "checkin", "online", "ticket", "fee", "fees", "change fee", "upgrade", "site is down", "error"]},
+  {"id": "flight_attendant", "name": "Flight attendant complaints", "description": "Behaviour of cabin crew or gate agents.",
+   "keywords": ["flight attendant", "flight attendants", "stewardess", "crew", "gate agent", "attendant", "pilot"]},
+  {"id": "long_lines", "name": "Long lines", "description": "Queues at check-in, security, the gate or customer service desks.",
+   "keywords": ["line", "lines", "queue", "long line", "waiting in line", "standing in line"]},
+  {"id": "other_complaint", "name": "Other complaint", "description": "A complaint whose reason cannot be told from the text.",
+   "keywords": ["worst", "terrible", "awful", "never again", "horrible", "disappointed", "unacceptable", "ridiculous", "fail"]},
+  {"id": "not_a_complaint", "name": "Not a complaint", "description": "Praise, thanks, neutral questions and remarks.", "keywords": []}
+ ]
+}

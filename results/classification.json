@@ -1,0 +1,234 @@
+{
+ "generated": "2026-12-24",
+ "dataset": "Twitter US Airline Sentiment (Tweets.csv)",
+ "dataset_sha256": "ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e",
+ "records": 14481,
+ "themes": [
+  "customer_service",
+  "late_flight",
+  "cancelled_flight",
+  "lost_luggage",
+  "damaged_luggage",
+  "bad_flight",
+  "booking",
+  "flight_attendant",
+  "long_lines",
+  "other_complaint",
+  "not_a_complaint"
+ ],
+ "protocol": "five folds, all tweets of a user in the same fold; trained classifier scored out of fold",
+ "methods": {
+  "keywords": {
+   "accuracy": 0.535045922242939,
+   "macro_f1": 0.37690570192010875,
+   "macro_f1_complaint_themes": 0.35026039424952427,
+   "complaint_or_not_f1": 0.7054595889547346,
+   "share_total_variation": 0.18734893999033217,
+   "per_theme": {
+    "customer_service": {
+     "precision": 0.6658972879399885,
+     "recall": 0.4,
+     "f1": 0.4997834560415764,
+     "support": 2885,
+     "true_share": 0.19922657275050065,
+     "predicted_share": 0.11967405565913956
+    },
+    "late_flight": {
+     "precision": 0.6682808716707022,
+     "recall": 0.5024271844660194,
+     "f1": 0.5736058191894701,
+     "support": 1648,
+     "true_share": 0.1138042952834749,
+     "predicted_share": 0.08556038947586493
+    },
+    "cancelled_flight": {
+     "precision": 0.5906288532675709,
+     "recall": 0.5778045838359469,
+     "f1": 0.5841463414634146,
+     "support": 829,
+     "true_share": 0.05724742766383537,
+     "predicted_share": 0.05600441958428285
+    },
+    "lost_luggage": {
+     "precision": 0.5615034168564921,
+     "recall": 0.6856745479833102,
+     "f1": 0.617407639323732,
+     "support": 719,
+     "true_share": 0.0496512671776811,
+     "predicted_share": 0.060631171880395
+    },
+    "damaged_luggage": {
+     "precision": 0.11538461538461539,
+     "recall": 0.0821917808219178,
+     "f1": 0.096,
+     "support": 73,
+     "true_share": 0.005041088322629653,
+     "predicted_share": 0.0035909122298183826
+    },
+    "bad_flight": {
+     "precision": 0.35507246376811596,
+     "recall": 0.3408695652173913,
+     "f1": 0.34782608695652173,
+     "support": 575,
+     "true_share": 0.039707202541260964,
+     "predicted_share": 0.038118914439610525
+    },
+    "booking": {
+     "precision": 0.20102432778489115,
+     "recall": 0.30019120458891013,
+     "f1": 0.24079754601226994,
+     "support": 523,
+     "true_share": 0.03611629031144258,
+     "predicted_share": 0.05393273945169533
+    },
+    "flight_attendant": {
+     "precision": 0.2781456953642384,
+     "recall": 0.17684210526315788,
+     "f1": 0.21621621621621623,
+     "support": 475,
+     "true_share": 0.03280160209930254,
+     "predicted_share": 0.020854913334714453
+    },
+    "long_lines": {
+     "precision": 0.2804878048780488,
+     "recall": 0.12994350282485875,
+     "f1": 0.1776061776061776,
+     "support": 177,
+     "true_share": 0.012222912782266417,
+     "predicted_share": 0.005662592362405911
+    },
+    "other_complaint": {
+     "precision": 0.32294617563739375,
+     "recall": 0.09702127659574468,
+     "f1": 0.14921465968586387,
+     "support": 1175,
+     "true_share": 0.08114080519301153,
+     "predicted_share": 0.02437676956011325
+    },
+    "not_a_complaint": {
+     "precision": 0.5474149129644064,
+     "recall": 0.780081451314328,
+     "f1": 0.6433587786259543,
+     "support": 5402,
+     "true_share": 0.3730405358745943,
+     "predicted_share": 0.5315931220219599
+    }
+   }
+  },
+  "tfidf_logistic_regression": {
+   "accuracy": 0.6170153994889855,
+   "macro_f1": 0.4875697135502444,
+   "macro_f1_complaint_themes": 0.4615351647605889,
+   "complaint_or_not_f1": 0.8680098900520806,
+   "share_total_variation": 0.08894413369242454,
+   "per_theme": {
+    "customer_service": {
+     "precision": 0.6791930379746836,
+     "recall": 0.5951473136915078,
+     "f1": 0.6343986698688343,
+     "support": 2885,
+     "true_share": 0.19922657275050065,
+     "predicted_share": 0.17457357917270908
+    },
+    "late_flight": {
+     "precision": 0.6291462751495378,
+     "recall": 0.7020631067961165,
+     "f1": 0.6636076856897046,
+     "support": 1648,
+     "true_share": 0.1138042952834749,
+     "predicted_share": 0.1269939921276155
+    },
+    "cancelled_flight": {
+     "precision": 0.6581740976645435,
+     "recall": 0.7478890229191797,
+     "f1": 0.7001693958215698,
+     "support": 829,
+     "true_share": 0.05724742766383537,
+     "predicted_share": 0.06505075616324839
+    },
+    "lost_luggage": {
+     "precision": 0.6027554535017221,
+     "recall": 0.7301808066759388,
+     "f1": 0.660377358490566,
+     "support": 719,
+     "true_share": 0.0496512671776811,
+     "predicted_share": 0.06014777984945791
+    },
+    "damaged_luggage": {
+     "precision": 0.6666666666666666,
+     "recall": 0.1095890410958904,
+     "f1": 0.18823529411764706,
+     "support": 73,
+     "true_share": 0.005041088322629653,
+     "predicted_share": 0.0008286720530350114
+    },
+    "bad_flight": {
+     "precision": 0.3442389758179232,
+     "recall": 0.42086956521739133,
+     "f1": 0.37871674491392804,
+     "support": 575,
+     "true_share": 0.039707202541260964,
+     "predicted_share": 0.04854637110696775
+    },
+    "booking": {
+     "precision": 0.33287671232876714,
+     "recall": 0.4646271510516252,
+     "f1": 0.38786911412609737,
+     "support": 523,
+     "true_share": 0.03611629031144258,
+     "predicted_share": 0.05041088322629653
+    },
+    "flight_attendant": {
+     "precision": 0.3322314049586777,
+     "recall": 0.4231578947368421,
+     "f1": 0.37222222222222223,
+     "support": 475,
+     "true_share": 0.03280160209930254,
+     "predicted_share": 0.041778882673848494
+    },
+    "long_lines": {
+     "precision": 0.31645569620253167,
+     "recall": 0.2824858757062147,
+     "f1": 0.29850746268656714,
+     "support": 177,
+     "true_share": 0.012222912782266417,
+     "predicted_share": 0.010910848698294317
+    },
+    "other_complaint": {
+     "precision": 0.2918287937743191,
+     "recall": 0.3829787234042553,
+     "f1": 0.3312476996687523,
+     "support": 1175,
+     "true_share": 0.08114080519301153,
+     "predicted_share": 0.10648435881499896
+    },
+    "not_a_complaint": {
+     "precision": 0.8178422324763788,
+     "recall": 0.6890040725657164,
+     "f1": 0.7479152014467999,
+     "support": 5402,
+     "true_share": 0.3730405358745943,
+     "predicted_share": 0.3142738761135281
+    }
+   }
+  }
+ },
+ "majority_class_accuracy": 0.3730405358745943,
+ "intervals": {
+  "method": "bootstrap over users, 1000 resamples",
+  "accuracy": {
+   "keywords": [
+    0.5246700845796766,
+    0.5456511406182087
+   ],
+   "tfidf_logistic_regression": [
+    0.607644168769538,
+    0.6262776781573469
+   ]
+  },
+  "accuracy_difference_trained_minus_keywords": [
+   0.07310041015584352,
+   0.09003470918532706
+  ]
+ }
+}

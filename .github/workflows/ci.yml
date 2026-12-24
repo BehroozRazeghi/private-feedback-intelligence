@@ -1,0 +1,47 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install '.[api,ml,test]'
+      - name: Samplers, contribution bounding, ledger, classifiers, audit, API, command line
+        run: python -m pytest -q
+      - name: The demo runs end to end on synthetic data and finds the planted rise
+        run: pfi demo --out-dir /tmp/pfi-demo | grep -q "Rise: Reliability in 2026-02-09"
+  core-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install . pytest
+      - name: Core install has no dependencies; tests that need numpy, scikit-learn or FastAPI are skipped
+        run: python -m pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t private-feedback-intelligence .
+      - name: The service starts, serves the page, and makes a release from the synthetic demo data
+        run: |
+          docker run -d --name ci -p 8000:8000 private-feedback-intelligence
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/health > /dev/null && break || sleep 1; done
+          curl -sf http://127.0.0.1:8000/ | grep -q "privacy boundary"
+          ID=$(curl -sf -X POST http://127.0.0.1:8000/api/datasets/demo | python -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          curl -sf -X POST "http://127.0.0.1:8000/api/datasets/$ID/releases" -H 'content-type: application/json' \
+            -d '{"start": "2026-01-05", "end": "2026-03-01", "window": "week", "epsilon": 1, "cap": 3}' | grep -q '"privacy_unit": "user"'
+          docker rm -f ci

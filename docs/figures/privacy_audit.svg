@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="789.86375pt" height="394.83pt" viewBox="0 0 789.86375 394.83" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-24T17:47:51.150536</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 394.83 
+L 789.86375 394.83 
+L 789.86375 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 225.02375 288.72 
+L 771.86375 288.72 
+L 771.86375 66.96 
+L 225.02375 66.96 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 225.02375 288.72 
+L 225.02375 66.96 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="225.02375" y="300.197539" transform="rotate(-0 225.02375 300.197539)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 297.93575 288.72 
+L 297.93575 66.96 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="297.93575" y="300.197539" transform="rotate(-0 297.93575 300.197539)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 370.84775 288.72 
+L 370.84775 66.96 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="370.84775" y="300.197539" transform="rotate(-0 370.84775 300.197539)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 443.75975 288.72 
+L 443.75975 66.96 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="443.75975" y="300.197539" transform="rotate(-0 443.75975 300.197539)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 516.67175 288.72 
+L 516.67175 66.96 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="516.67175" y="300.197539" transform="rotate(-0 516.67175 300.197539)">8</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #5c5c5c" x="498.44375" y="314.698359" transform="rotate(-0 498.44375 314.698359)">epsilon: black line is the claim, bar is the lower bound an attack demonstrates (95% confidence)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_7">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="94.932628" transform="rotate(-0 221.52375 94.932628)">Shipped release, Laplace, epsilon 0.5</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="129.691249" transform="rotate(-0 221.52375 129.691249)">Shipped release, Laplace, epsilon 1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_9">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="164.449869" transform="rotate(-0 221.52375 164.449869)">Shipped release, Laplace, epsilon 2</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_10">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="199.20849" transform="rotate(-0 221.52375 199.20849)">Shipped release, Gaussian, epsilon 1</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_11">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="233.967111" transform="rotate(-0 221.52375 233.967111)">No cap on users, noise for one cell</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_16"/>
+     <g id="text_12">
+      <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #5c5c5c" x="221.52375" y="268.725731" transform="rotate(-0 221.52375 268.725731)">Record counts, noise for one record</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 225.02375 81.211034 
+L 241.339399 81.211034 
+L 241.339399 100.675862 
+L 225.02375 100.675862 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 225.02375 115.969655 
+L 258.969689 115.969655 
+L 258.969689 135.434483 
+L 225.02375 135.434483 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 225.02375 150.728276 
+L 297.178576 150.728276 
+L 297.178576 170.193103 
+L 225.02375 170.193103 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 225.02375 185.486897 
+L 237.070991 185.486897 
+L 237.070991 204.951724 
+L 225.02375 204.951724 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 225.02375 220.245517 
+L 472.661248 220.245517 
+L 472.661248 239.710345 
+L 225.02375 239.710345 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #f47230"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 225.02375 255.004138 
+L 552.942939 255.004138 
+L 552.942939 274.468966 
+L 225.02375 274.468966 
+z
+" clip-path="url(#p35fcc08e21)" style="fill: #f47230"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 225.02375 212.598621 
+L 771.86375 212.598621 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #c8c8c8; stroke-width: 0.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 225.02375 288.72 
+L 771.86375 288.72 
+" style="fill: none; stroke: #c8c8c8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 243.25175 77.04 
+L 243.25175 104.846897 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="248.72015" y="93.411593" transform="rotate(-0 248.72015 93.411593)">measured at least 0.45, claimed 0.5</text>
+   </g>
+   <g id="line2d_19">
+    <path d="M 261.47975 111.798621 
+L 261.47975 139.605517 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="266.94815" y="128.170213" transform="rotate(-0 266.94815 128.170213)">measured at least 0.93, claimed 1</text>
+   </g>
+   <g id="line2d_20">
+    <path d="M 297.93575 146.557241 
+L 297.93575 174.364138 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="303.40415" y="162.928834" transform="rotate(-0 303.40415 162.928834)">measured at least 1.98, claimed 2</text>
+   </g>
+   <g id="line2d_21">
+    <path d="M 261.47975 181.315862 
+L 261.47975 209.122759 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="266.94815" y="197.687455" transform="rotate(-0 266.94815 197.687455)">measured at least 0.33, claimed 1</text>
+   </g>
+   <g id="line2d_22">
+    <path d="M 261.47975 216.074483 
+L 261.47975 243.881379 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="478.129648" y="232.446076" transform="rotate(-0 478.129648 232.446076)">measured at least 6.79, claimed 1: violated</text>
+   </g>
+   <g id="line2d_23">
+    <path d="M 261.47975 250.833103 
+L 261.47975 278.64 
+" clip-path="url(#p35fcc08e21)" style="fill: none; stroke: #191919; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="558.411339" y="267.204696" transform="rotate(-0 558.411339 267.204696)">measured at least 8.99, claimed 1: violated</text>
+   </g>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 13.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #191919" x="18" y="28.257891" transform="rotate(-0 18 28.257891)">Attacking the release: no violation for the product, clear violations for two common shortcuts</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #5c5c5c" transform="translate(18 346.688438)">Data: Twitter US Airline Sentiment, 14,481 tweets from 7,699 users over 8 days (February 2015), human theme labels.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #5c5c5c" transform="translate(18 359.738438)">The attacker knows all data except whether one user (the one touching the most cells: 27 records, 18 cells) is present; 100,000 releases with and without that user.</text>
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #5c5c5c" transform="translate(18 372.788438)">A bar beyond the black line disproves the claim. A bar below it only shows the attack found no violation. Bounds above about 7 are limited by the number of runs.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p35fcc08e21">
+   <rect x="225.02375" y="66.96" width="546.84" height="221.76"/>
+  </clipPath>
+ </defs>
+</svg>
